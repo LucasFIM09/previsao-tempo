@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tempo — previsão do tempo em um clique</title>
+    <meta
+      name="description"
+      content="Previsão do tempo atual e dos próximos 5 dias para qualquer cidade, com dados da API Open-Meteo."
+    />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <a class="brand" href="./">tempo<span>.</span></a>
+        <span class="source">dados: Open-Meteo · sem chave de API</span>
+      </header>
+
+      <main>
+        <section class="hero">
+          <p class="eyebrow">Previsão do tempo</p>
+          <h1>O céu de qualquer cidade,<br /><span>em um clique.</span></h1>
+
+          <form id="search-form" role="search" autocomplete="off">
+            <div class="search-box">
+              <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.6-3.6" />
+              </svg>
+              <input
+                id="city-input"
+                name="city"
+                type="text"
+                placeholder="Busque por uma cidade..."
+                aria-label="Nome da cidade"
+                aria-autocomplete="list"
+                aria-controls="suggestions"
+                spellcheck="false"
+              />
+              <button type="submit" id="search-button">Buscar</button>
+            </div>
+            <ul id="suggestions" class="suggestions" role="listbox" aria-label="Sugestões" hidden></ul>
+          </form>
+
+          <div class="quick-cities">
+            <span>Atalhos:</span>
+            <button type="button" data-city="Recife">Recife</button>
+            <button type="button" data-city="São Paulo">São Paulo</button>
+            <button type="button" data-city="Rio de Janeiro">Rio de Janeiro</button>
+            <button type="button" data-city="Curitiba">Curitiba</button>
+            <button type="button" data-city="Manaus">Manaus</button>
+          </div>
+        </section>
+
+        <p class="error-banner" id="error-banner" role="alert" hidden></p>
+
+        <section class="weather" id="weather" aria-live="polite" aria-busy="false">
+          <article class="current-card" id="current-card" data-period="day">
+            <div class="current-head">
+              <div>
+                <h2 id="city-name">Recife, Brasil</h2>
+                <p class="local-time" id="local-time">carregando...</p>
+              </div>
+              <span class="now-badge">agora</span>
+            </div>
+
+            <div class="current-body">
+              <span class="current-icon" id="current-icon" aria-hidden="true">⛅</span>
+              <div>
+                <p class="temperature"><span id="current-temp">--</span><sup>°C</sup></p>
+                <p class="condition" id="current-condition">—</p>
+              </div>
+            </div>
+
+            <dl class="details">
+              <div>
+                <dt>Sensação</dt>
+                <dd id="feels-like">--</dd>
+              </div>
+              <div>
+                <dt>Umidade</dt>
+                <dd id="humidity">--</dd>
+              </div>
+              <div>
+                <dt>Vento</dt>
+                <dd id="wind">--</dd>
+              </div>
+              <div>
+                <dt>Chuva</dt>
+                <dd id="precipitation">--</dd>
+              </div>
+            </dl>
+          </article>
+
+          <section class="forecast">
+            <div class="section-head">
+              <h2>Próximos 5 dias</h2>
+              <span id="forecast-place">—</span>
+            </div>
+            <div class="forecast-grid" id="forecast-grid">
+              <article class="forecast-card"><p class="skeleton-line">--</p></article>
+              <article class="forecast-card"><p class="skeleton-line">--</p></article>
+              <article class="forecast-card"><p class="skeleton-line">--</p></article>
+              <article class="forecast-card"><p class="skeleton-line">--</p></article>
+              <article class="forecast-card"><p class="skeleton-line">--</p></article>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <footer>
+        <span>Feito com HTML, CSS e JavaScript puro.</span>
+        <span>
+          Dados por <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>
+          (CC BY 4.0)
+        </span>
+      </footer>
+    </div>
+
+    <script src="js/weather-codes.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
