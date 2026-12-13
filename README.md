@@ -4,6 +4,8 @@ Aplicativo de previsão do tempo feito com **HTML, CSS e JavaScript puro**, usan
 
 Busque qualquer cidade, veja as condições atuais e a previsão dos próximos 5 dias.
 
+**Demo:** https://lucasfim09.github.io/previsao-tempo/
+
 ## Funcionalidades
 
 - Busca por cidade com **sugestões em tempo real** (geocoding da Open-Meteo).
